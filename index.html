@@ -1,0 +1,39 @@
+from pathlib import Path
+
+src = Path("/mnt/data/jiassi_dried_seafood_qr_landing.html")
+html = src.read_text(encoding="utf-8")
+
+# User explicitly authorized use of the chat URL visible in the supplied screenshot.
+chat_url = "http://pf.kakao.com/_QvmSX/chat"
+
+html = html.replace(
+    '<a class="btn secondary" href="#chat">💬 채팅으로 문의하기</a>',
+    f'<a class="btn secondary" href="{chat_url}" target="_blank" rel="noopener">💬 카톡으로 상담하기</a>'
+)
+
+# Make quick inquiry cards open Kakao chat directly.
+html = html.replace("onclick=\"quickAsk('상품 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
+html = html.replace("onclick=\"quickAsk('배송 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
+html = html.replace("onclick=\"quickAsk('대량 주문')\"", f'onclick="location.href=\'{chat_url}\'"')
+html = html.replace("onclick=\"quickAsk('선물세트 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
+
+# Replace demo chat section with a direct Kakao consultation card.
+start = html.find('<section class="section" id="chat">')
+end = html.find('</section>', start)
+if start != -1 and end != -1:
+    end += len('</section>')
+    replacement = f'''<section class="section" id="chat">
+      <h2>카카오톡 1:1 상담</h2>
+      <div class="card">
+        <div style="font-weight:800;font-size:17px;margin-bottom:8px;">💬 지아씨건어물에 바로 문의하세요</div>
+        <div class="product-desc" style="font-size:14px;margin-bottom:14px;">
+          상품, 배송, 대량주문, 선물세트 문의를 카카오톡에서 편하게 상담하실 수 있습니다.
+        </div>
+        <a class="btn primary" href="{chat_url}" target="_blank" rel="noopener">카카오톡 상담 시작하기</a>
+      </div>
+    </section>'''
+    html = html[:start] + replacement + html[end:]
+
+out = Path("/mnt/data/jiassi_dried_seafood_kakao_landing.html")
+out.write_text(html, encoding="utf-8")
+print(out)

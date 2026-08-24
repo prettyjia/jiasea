@@ -1,39 +1,354 @@
-from pathlib import Path
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>지아씨건어물</title>
+  <style>
+    :root{
+      --bg:#fffaf2;
+      --card:#ffffff;
+      --ink:#2f2a24;
+      --muted:#7b7168;
+      --accent:#c46b2d;
+      --accent2:#efb36d;
+      --line:#eadfce;
+      --soft:#fff2df;
+      --shadow:0 10px 30px rgba(86,58,34,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:linear-gradient(180deg,#fffaf2 0%,#fff 45%,#fffaf2 100%);
+      color:var(--ink);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{
+      max-width:760px;
+      margin:0 auto;
+      padding:24px 18px 56px;
+    }
+    .hero{
+      background:linear-gradient(135deg,#fff7e9,#f6dfbd);
+      border:1px solid #f0dcc0;
+      border-radius:28px;
+      padding:28px 22px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:180px;height:180px;
+      right:-60px;top:-50px;
+      border-radius:50%;
+      background:rgba(255,255,255,.35);
+    }
+    .brand{
+      font-size:14px;
+      color:#8d5d35;
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+    h1{
+      font-size:34px;
+      line-height:1.15;
+      margin:8px 0 10px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.65;
+      max-width:560px;
+    }
+    .cta-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:22px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:54px;
+      border-radius:16px;
+      font-weight:800;
+      border:1px solid transparent;
+      cursor:pointer;
+      font-size:15px;
+    }
+    .btn.primary{
+      background:var(--accent);
+      color:#fff;
+    }
+    .btn.secondary{
+      background:#fff;
+      border-color:#e8cfae;
+      color:#7f4d26;
+    }
+    .section{
+      margin-top:28px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 14px;
+    }
+    .products{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .product-thumb{
+      height:120px;
+      border-radius:16px;
+      background:linear-gradient(135deg,#f7e6c8,#edd2a7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:42px;
+      margin-bottom:12px;
+    }
+    .product-title{
+      font-weight:800;
+      font-size:15px;
+      margin-bottom:6px;
+    }
+    .product-desc{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .quick-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .quick{
+      padding:18px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      cursor:pointer;
+    }
+    .quick strong{
+      display:block;
+      margin-bottom:5px;
+    }
+    .quick span{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .chatbox{
+      margin-top:14px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .chat-head{
+      padding:16px 18px;
+      background:var(--soft);
+      font-weight:800;
+    }
+    .chat-body{
+      padding:16px;
+      min-height:180px;
+      max-height:280px;
+      overflow:auto;
+    }
+    .bubble{
+      width:max-content;
+      max-width:85%;
+      padding:11px 13px;
+      border-radius:16px;
+      margin:8px 0;
+      line-height:1.5;
+      font-size:14px;
+    }
+    .bot{
+      background:#f5efe7;
+      border-top-left-radius:6px;
+    }
+    .user{
+      background:#d97732;
+      color:white;
+      margin-left:auto;
+      border-top-right-radius:6px;
+    }
+    .chat-input{
+      border-top:1px solid var(--line);
+      padding:12px;
+      display:flex;
+      gap:8px;
+    }
+    .chat-input input{
+      flex:1;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      outline:none;
+    }
+    .chat-input button{
+      border:none;
+      background:var(--accent);
+      color:white;
+      border-radius:14px;
+      padding:0 16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .footer{
+      margin-top:28px;
+      text-align:center;
+      color:#8e8378;
+      font-size:13px;
+      line-height:1.7;
+    }
+    .note{
+      background:#fff6e9;
+      border:1px dashed #e1b984;
+      padding:14px 16px;
+      border-radius:16px;
+      font-size:13px;
+      color:#7a5d40;
+      margin-top:12px;
+    }
+    @media (max-width:620px){
+      h1{font-size:30px}
+      .products{grid-template-columns:1fr}
+      .product-thumb{height:140px}
+      .cta-grid,.quick-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand">JIA C DRIED SEAFOOD</div>
+      <h1>지아씨건어물</h1>
+      <div class="sub">
+        좋은 건어물을 정성껏 골라 소개합니다.<br>
+        명함의 QR을 보고 오셨다면, 아래에서 상품을 보거나 편하게 문의해 주세요.
+      </div>
 
-src = Path("/mnt/data/jiassi_dried_seafood_qr_landing.html")
-html = src.read_text(encoding="utf-8")
+      <div class="cta-grid">
+        <a class="btn primary" href="#" onclick="alert('스마트스토어 주소를 연결하면 됩니다.'); return false;">🛍 쇼핑몰 보기</a>
+        <a class="btn secondary" href="http://pf.kakao.com/_QvmSX/chat" target="_blank" rel="noopener">💬 카톡으로 상담하기</a>
+      </div>
+    </section>
 
-# User explicitly authorized use of the chat URL visible in the supplied screenshot.
-chat_url = "http://pf.kakao.com/_QvmSX/chat"
+    <section class="section">
+      <h2>오늘의 추천상품</h2>
+      <div class="products">
+        <div class="card">
+          <div class="product-thumb">🌿</div>
+          <div class="product-title">완도 미역</div>
+          <div class="product-desc">국물용·반찬용으로 활용하기 좋은 기본 건어물.</div>
+        </div>
+        <div class="card">
+          <div class="product-thumb">🍙</div>
+          <div class="product-title">김 세트</div>
+          <div class="product-desc">집밥, 선물, 간편 식사에 잘 어울리는 인기 구성.</div>
+        </div>
+        <div class="card">
+          <div class="product-thumb">🎁</div>
+          <div class="product-title">건어물 선물세트</div>
+          <div class="product-desc">가정용부터 감사 선물까지 상담 후 맞춤 구성.</div>
+        </div>
+      </div>
+    </section>
 
-html = html.replace(
-    '<a class="btn secondary" href="#chat">💬 채팅으로 문의하기</a>',
-    f'<a class="btn secondary" href="{chat_url}" target="_blank" rel="noopener">💬 카톡으로 상담하기</a>'
-)
+    <section class="section">
+      <h2>빠른 문의</h2>
+      <div class="quick-grid">
+        <div class="quick" onclick="location.href='http://pf.kakao.com/_QvmSX/chat'">
+          <strong>상품 문의</strong>
+          <span>어떤 상품이 맞을지 물어보세요.</span>
+        </div>
+        <div class="quick" onclick="location.href='http://pf.kakao.com/_QvmSX/chat'">
+          <strong>배송 문의</strong>
+          <span>출고·도착 예정일을 문의하세요.</span>
+        </div>
+        <div class="quick" onclick="location.href='http://pf.kakao.com/_QvmSX/chat'">
+          <strong>대량 주문</strong>
+          <span>단체·교회·행사용 주문 상담.</span>
+        </div>
+        <div class="quick" onclick="location.href='http://pf.kakao.com/_QvmSX/chat'">
+          <strong>선물세트</strong>
+          <span>예산과 수량에 맞춰 상담합니다.</span>
+        </div>
+      </div>
+    </section>
 
-# Make quick inquiry cards open Kakao chat directly.
-html = html.replace("onclick=\"quickAsk('상품 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
-html = html.replace("onclick=\"quickAsk('배송 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
-html = html.replace("onclick=\"quickAsk('대량 주문')\"", f'onclick="location.href=\'{chat_url}\'"')
-html = html.replace("onclick=\"quickAsk('선물세트 문의')\"", f'onclick="location.href=\'{chat_url}\'"')
-
-# Replace demo chat section with a direct Kakao consultation card.
-start = html.find('<section class="section" id="chat">')
-end = html.find('</section>', start)
-if start != -1 and end != -1:
-    end += len('</section>')
-    replacement = f'''<section class="section" id="chat">
+    <section class="section" id="chat">
       <h2>카카오톡 1:1 상담</h2>
       <div class="card">
         <div style="font-weight:800;font-size:17px;margin-bottom:8px;">💬 지아씨건어물에 바로 문의하세요</div>
         <div class="product-desc" style="font-size:14px;margin-bottom:14px;">
           상품, 배송, 대량주문, 선물세트 문의를 카카오톡에서 편하게 상담하실 수 있습니다.
         </div>
-        <a class="btn primary" href="{chat_url}" target="_blank" rel="noopener">카카오톡 상담 시작하기</a>
+        <a class="btn primary" href="http://pf.kakao.com/_QvmSX/chat" target="_blank" rel="noopener">카카오톡 상담 시작하기</a>
       </div>
-    </section>'''
-    html = html[:start] + replacement + html[end:]
+    </section>
 
-out = Path("/mnt/data/jiassi_dried_seafood_kakao_landing.html")
-out.write_text(html, encoding="utf-8")
-print(out)
+    <section class="section">
+      <h2>지아씨건어물 소개</h2>
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px;">멀리 가지 않아도, 좋은 건어물을 편하게.</div>
+        <div class="product-desc" style="font-size:14px;">
+          지아씨건어물은 일상에서 자주 찾는 미역, 김, 건어물과 선물용 상품을
+          보기 쉽게 소개하고, 필요한 분께 편하게 연결해 드리는 온라인 큐레이션 숍을 지향합니다.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 지아씨건어물<br>
+      쇼핑몰 · 상담 · 주문문의 연결용 QR 랜딩페이지
+    </div>
+  </main>
+
+  <script>
+    function addBubble(text, type){
+      const body = document.getElementById('chatBody');
+      const div = document.createElement('div');
+      div.className = 'bubble ' + type;
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function sendChat(){
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if(!text) return;
+      addBubble(text, 'user');
+      input.value = '';
+      setTimeout(() => {
+        addBubble('문의 감사합니다. 실제 운영 시 이 메시지를 카카오톡 채널이나 상담 서비스로 연결할 수 있어요.', 'bot');
+      }, 400);
+    }
+
+    function quickAsk(text){
+      document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+      addBubble(text + ' 관련해서 문의드려요.', 'user');
+      setTimeout(() => addBubble('네, 가능합니다. 원하시는 상품·수량·예산을 알려주세요.', 'bot'), 350);
+    }
+  </script>
+</body>
+</html>
